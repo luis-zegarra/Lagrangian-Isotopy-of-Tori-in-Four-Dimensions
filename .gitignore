@@ -18,3 +18,6 @@
 
 # macOS
 .DS_Store
+
+# PDF compilado (Overleaf genera el suyo)
+main.pdf

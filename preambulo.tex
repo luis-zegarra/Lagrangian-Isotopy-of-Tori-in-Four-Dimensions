@@ -1,0 +1,208 @@
+% =====================================================================
+%  Preámbulo — Reporte de lectura
+%  «Lagrangian isotopy of tori in S^2 x S^2 and CP^2»
+%  (Dimitroglou Rizell – Goodman – Ivrii, arXiv:1602.08821)
+%
+%  Uso:  en el archivo principal escribir
+%           \input{preambulo}
+%           \begin{document}
+%           ...
+%  (este archivo ya contiene \documentclass)
+% =====================================================================
+
+\documentclass[11pt,a4paper]{article}
+
+% ---------------------------------------------------------------------
+%  Idioma y tipografía
+% ---------------------------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,
+            es-nodecimaldot,   % el punto decimal no se toca
+            es-noshorthands,   % evita conflictos con tikz-cd y otros
+            es-tabla           % «Tabla» en vez de «Cuadro»
+           ]{babel}
+\unaccentedoperators   % \lim, \max, ... sin tilde (como en los artículos)
+\usepackage{lmodern}
+\usepackage{microtype}
+
+% ---------------------------------------------------------------------
+%  Página aireada
+% ---------------------------------------------------------------------
+\usepackage[margin=3cm]{geometry}
+\usepackage{setspace}
+\setstretch{1.2}
+\usepackage[skip=0.8\baselineskip plus 2pt]{parskip}
+
+% Más aire alrededor de las ecuaciones en display
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{12pt plus 3pt minus 3pt}%
+  \setlength{\belowdisplayskip}{12pt plus 3pt minus 3pt}%
+  \setlength{\abovedisplayshortskip}{8pt plus 3pt}%
+  \setlength{\belowdisplayshortskip}{8pt plus 3pt minus 3pt}%
+}
+\setlength{\jot}{8pt}   % espacio entre líneas de align, gather, ...
+
+% ---------------------------------------------------------------------
+%  Matemáticas
+% ---------------------------------------------------------------------
+\usepackage{amsmath, amssymb, amsthm, mathtools}
+\allowdisplaybreaks
+\usepackage{tikz-cd}
+\usetikzlibrary{babel}
+
+% ---------------------------------------------------------------------
+%  Figuras, listas, colores, enlaces
+% ---------------------------------------------------------------------
+\usepackage{graphicx}
+\usepackage{enumitem}
+\setlist{itemsep=0.4em, topsep=0.6em}
+\setlist[enumerate,1]{label=(\roman*)}
+
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,
+            linkcolor=MidnightBlue,
+            citecolor=OliveGreen,
+            urlcolor=Maroon]{hyperref}
+\usepackage[spanish,nameinlink]{cleveref}
+
+% ---------------------------------------------------------------------
+%  Entornos tipo teorema
+% ---------------------------------------------------------------------
+\theoremstyle{plain}
+\newtheorem{teorema}{Teorema}[section]
+\newtheorem{proposicion}[teorema]{Proposición}
+\newtheorem{lema}[teorema]{Lema}
+\newtheorem{corolario}[teorema]{Corolario}
+\newtheorem{afirmacion}[teorema]{Afirmación}
+
+% Resultados principales del artículo: Teorema A, B, C, D y Corolario E
+\newtheorem{teoremaprincipal}{Teorema}
+\renewcommand{\theteoremaprincipal}{\Alph{teoremaprincipal}}
+\newtheorem{corolarioprincipal}[teoremaprincipal]{Corolario}
+
+\theoremstyle{definition}
+\newtheorem{definicion}[teorema]{Definición}
+\newtheorem{ejemplo}[teorema]{Ejemplo}
+\newtheorem{ejercicio}[teorema]{Ejercicio}
+
+\theoremstyle{remark}
+\newtheorem{observacion}[teorema]{Observación}
+\newtheorem*{notacion}{Notación}
+
+% Entornos propios del reporte de lectura
+\newtheoremstyle{lectura}%
+  {0.6\baselineskip}{0.6\baselineskip}% espacio arriba / abajo
+  {\normalfont}{}%
+  {\color{MidnightBlue}\bfseries}{.}{0.5em}{}
+\theoremstyle{lectura}
+\newtheorem*{intuicion}{Intuición}
+
+\newtheoremstyle{pregunta}%
+  {0.6\baselineskip}{0.6\baselineskip}%
+  {\normalfont}{}%
+  {\color{BrickRed}\bfseries}{.}{0.5em}{}
+\theoremstyle{pregunta}
+\newtheorem{duda}{Duda}
+
+% Nombres para \cref
+\crefname{teorema}{teorema}{teoremas}
+\Crefname{teorema}{Teorema}{Teoremas}
+\crefname{proposicion}{proposición}{proposiciones}
+\Crefname{proposicion}{Proposición}{Proposiciones}
+\crefname{lema}{lema}{lemas}
+\Crefname{lema}{Lema}{Lemas}
+\crefname{corolario}{corolario}{corolarios}
+\Crefname{corolario}{Corolario}{Corolarios}
+\crefname{afirmacion}{afirmación}{afirmaciones}
+\Crefname{afirmacion}{Afirmación}{Afirmaciones}
+\crefname{teoremaprincipal}{teorema}{teoremas}
+\Crefname{teoremaprincipal}{Teorema}{Teoremas}
+\crefname{corolarioprincipal}{corolario}{corolarios}
+\Crefname{corolarioprincipal}{Corolario}{Corolarios}
+\crefname{definicion}{definición}{definiciones}
+\Crefname{definicion}{Definición}{Definiciones}
+\crefname{ejemplo}{ejemplo}{ejemplos}
+\Crefname{ejemplo}{Ejemplo}{Ejemplos}
+\crefname{ejercicio}{ejercicio}{ejercicios}
+\Crefname{ejercicio}{Ejercicio}{Ejercicios}
+\crefname{observacion}{observación}{observaciones}
+\Crefname{observacion}{Observación}{Observaciones}
+\crefname{duda}{duda}{dudas}
+\Crefname{duda}{Duda}{Dudas}
+
+% ---------------------------------------------------------------------
+%  Demostraciones: «estrategia» y luego pasos
+% ---------------------------------------------------------------------
+%  \begin{proof}
+%    \begin{estrategia} ... \end{estrategia}
+%    \paso{Título del paso} ...
+%    \paso{Otro paso} ...
+%  \end{proof}
+\newenvironment{estrategia}%
+  {\par\noindent\textit{Estrategia.}\ }%
+  {\par}
+\usepackage{etoolbox}
+\newcounter{paso}
+\AtBeginEnvironment{proof}{\setcounter{paso}{0}}
+\newcommand{\paso}[1]{%
+  \par\medskip\noindent
+  \stepcounter{paso}\textbf{Paso \thepaso\ (#1).}\ }
+
+% ---------------------------------------------------------------------
+%  Referencias al artículo
+% ---------------------------------------------------------------------
+%  \art{Prop. 5.4}  ->  [DGI, Prop. 5.4]
+\newcommand{\art}[1]{\textup{[DGI,~#1]}}
+
+% ---------------------------------------------------------------------
+%  Notación
+% ---------------------------------------------------------------------
+% Conjuntos
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\CP}{\mathbb{C}P}
+\newcommand{\TT}{\mathbb{T}}
+
+% Geometría simpléctica
+\newcommand{\om}{\omega}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dbar}{\overline{\partial}}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\pt}{\mathrm{pt}}
+\newcommand{\Dinf}{D_\infty}
+\newcommand{\cyl}{\mathrm{cyl}}
+\newcommand{\std}{\mathrm{std}}
+\newcommand{\FS}{\mathrm{FS}}
+
+\DeclareMathOperator{\ind}{ind}
+\DeclareMathOperator{\Symp}{Symp}
+\DeclareMathOperator{\Ham}{Ham}
+\DeclareMathOperator{\Diff}{Diff}
+\DeclareMathOperator{\Fix}{Fix}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\im}{im}
+\newcommand{\muCZ}{\mu_{\mathrm{CZ}}}
+\newcommand{\RS}{\mathrm{RS}}
+
+% Letras caligráficas
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cJ}{\mathcal{J}}
+\newcommand{\cT}{\mathcal{T}}
+
+% Utilidades
+\newcommand{\sm}{\setminus}
+\newcommand{\into}{\hookrightarrow}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+
+% ---------------------------------------------------------------------
+%  Datos del documento
+% ---------------------------------------------------------------------
+\title{Estudio de Artículo:\\[0.3em]
+       \large \emph{Lagrangian isotopy of tori in $S^2\times S^2$ and $\CP^2$}}
+\author{Luis Zegarra \\ Sorbonne Université}
+\date{\today}
